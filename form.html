@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>HTML LESSONS</title>
+    </head>
+
+    <body>
+
+        <form action="/index.html" target="_blank" method="get">
+
+            <h1>HTML FORM</h1>
+
+            <fieldset>
+                <legend>Personal Information</legend>
+            <label for="fname">First Name:</label><br/>
+            <input type="text" id="fname" name="fname" placeholder="Enter your first name"/><br/><br/>
+            </fieldset>
+
+            <label for="lname">Last Name:</label><br/>
+            <input type="text" id="lname" name="lname"/><br/><br/>
+
+            <label for="email">Enter your email:</label><br/>
+            <input type="email" id="email" name="email"/><br/><br/>
+
+            <label for="password">Enter your password:</label><br/>
+            <input type="password" id="password" name="password"/><br/><br/>
+
+            <label for="number">Enter your phone number:</label><br/>
+            <input type="tel" id="number" name="number"/><br/><br/>
+
+            <label for="favcolor">Enter your favorite color:</label><br/>
+            <input type="color" id="favcolor" name="favcolor"/><br/><br/>
+
+            <label for="date">Choose date:</label><br/>
+            <input type="date" id="date" name="date"/><br/><br/>
+
+            <label for="birthdaytime">Birthday (date and time):</label><br/>
+            <input type="datetime-local" id="birthdaytime" name="birthdaytime"/><br/><br/>
+
+            <p style="font-weight: bold">I am Learning about following courses</p>
+
+            <input type="radio" id="html" name="mycourse" value="html"/>
+            <label for="html">HTML</label><br/>
+
+            <input type="radio" id="css" name="mycourse" value="css"/>
+            <label for="css">CSS</label><br/>
+
+            <input type="radio" id="js" name="mycourse" value="js"/>
+            <label for="js">JavaScript</label><br/>
+
+            <input type="radio" id="python" name="mycourse" value="python"/>
+            <label for="python">Python</label><br/><br/>
+
+            <input type="checkbox" id="terms" name="terms" value="agree"/>
+            <label for="terms">I agree to the terms and conditions</label><br/><br/>
+
+            <p style="font-weight: bold">My belongings</p>
+
+            <input type="checkbox" id="laptop" name="laptop" value="laptop"/>
+            <label for="laptop">I have a Laptop</label><br/>
+
+            <input type="checkbox" id="mobile" name="mobile" value="mobile"/>
+            <label for="mobile">I have a Mobile</label><br/><br/>
+
+            <label for="cars">Choose a car:</label><br/>
+
+            <select id="cars" name="cars" size="4" multiple>
+                <option value="BMW">BMW</option>
+                <option value="Lamborghini">Lamborghini</option>
+                <option value="mercedes">Mercedes</option>
+                <option value="audi">Audi</option>
+            </select><br/><br/>
+
+            <p style="font-weight: bold">Write your feedback here:</p>
+
+            <textarea id="feedback" name="feedbacks" rows="4" cols="50" placeholder="Write your feedback here"></textarea><br/><br/>
+
+            <label for="myfile">Select your file:</label><br/>
+            <input type="file" id="myfile" name="myfile"/><br/><br/>
+
+            <input list="browsers" name="browser">
+            <datalist id="browsers">
+                <option value="Chrome">
+                <option value="Firefox">
+                <option value="Safari">
+                <option value="Opera">
+                <option value="Edge">
+            </datalist><br/><br/>
+
+            <button type="button" onclick="alert('Please fill in all fields.')">
+                Submit
+            </button>
+
+            <input type="submit" value="Submit"/>
+
+        </form>
+
+    </body>
+</html>
