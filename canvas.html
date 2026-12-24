@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>HTML Canvas Elements</title>
+    <link rel="icon" type="image/x-icon" href="/images/favicon.svg">
+</head>
+
+<body>
+    <h1>Learning HTML Canvas</h1>
+    <canvas id="line" width="200" height="100" style="border:1px solid #000;">
+        Your browser does not support the HTML canvas tag.
+    </canvas>
+    <script>
+        var c = documnet.getElementById("line");
+        var ctx = c.getContext("2d");
+        ctx.beginPath();
+        ctx.arc(95, 50, 40, 0, 2 *Math.PI);
+        ctx.stroke();
+    </script>
+    <canvas id="circle" width="200" height="100" style="border:1px solid #b90e0e;">
+        Your browser does not support the HTML canvas tag.
+
+    <script>
+        var c = document.getElementById("circle");
+        var ctx = c.getContext("2d");
+        ctx.beginPath();
+        ctx.arc(95, 50, 40, 0, 2 * Math.PI);
+        ctx.stroke();
+    </script>
+    <canvas id="text" width="200" height="100" style="border: 1px solid #0e7db9;">
+        Your browser does not support the HTML canvas tag.
+    </canvas>
+    <script>
+        var c = document.getElementById("text");
+        var ctx = c.getContext("2d");
+        ctx.font = "30px Arial";
+        ctx.strokeText("Hello World", 10, 50);
+        
+    </script>
+</body>

@@ -1,35 +1,157 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>HTML API</title>
-    </head>
-    <body>
-        <h1>This is HTML API Page</h1>
-       <p>Click the button to get your coordinates.</p>
+<head>
+    <title>HTML API</title>
 
-<button onclick="getLocation()">Try It</button>
+    <style>
+        #div1, #div2 {
+            float: left;
+            width: 100px;
+            height: 35px;
+            margin: 10px;
+            padding: 10px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
 
-<p id="demo"></p>
+<body>
 
-<script>
-const x = document.getElementById("demo");
+    <h1>This is HTML API Page</h1>
 
-function getLocation() {
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(success, error);
-  } else { 
-    x.innerHTML = "Geolocation is not supported by this browser.";
-  }
-}
+    <p>Click the button to get your coordinates.</p>
 
-function success(position) {
-  x.innerHTML = "Latitude: " + position.coords.latitude + 
-  "<br>Longitude: " + position.coords.longitude;
-}
+    <button onclick="getLocation()">Fetch Location</button>
 
-function error() {
-  alert("Sorry, no position available.");
-}
-</script>
-    </body>
+    <p id="Coordinates"></p>
+
+    <script>
+        const w = document.getElementById("Coordinates");
+
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(success, error);
+            } else {
+                w.innerHTML = "Geolocation is not supported by this browser.";
+            }
+        }
+
+        function success(position) {
+            w.innerHTML = "Latitude: " + position.coords.latitude +
+                          "<br>Longitude: " + position.coords.longitude;
+        }
+
+        function error() {
+            alert("Sorry, no position available.");
+        }
+    </script>
+
+    
+
+    <h2>Drag and Drop</h2>
+
+    <p>Drag the image into the rectangle:</p>
+
+    <div id="div3"
+         ondrop="drop(event)"
+         ondragover="allowDrop(event)"
+         style="width:350px; height:70px; padding:10px; border:1px solid skyblue;">
+    </div>
+
+    <br>
+
+    <img id="drag1"
+         src="/images/GTAVI.png"
+         draggable="true"
+         ondragstart="drag(event)"
+         width="336"
+         height="69"
+         alt="Drag image">
+
+    <script>
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            const data = ev.dataTransfer.getData("text");
+            ev.target.appendChild(document.getElementById(data));
+        }
+    </script>
+
+      <h1>Drag and Drop API</h1>
+
+    <p>Drag the image back and forth between the two div elements.</p>
+
+    <div id="div1"
+         ondrop="dropHandler(event)"
+         ondragover="dragoverHandler(event)">
+
+        <img id="img1"
+             src="/images/GTAVI.png"
+             draggable="true"
+             ondragstart="dragstartHandler(event)"
+             width="88"
+             height="31"
+             alt="Drag image">
+    </div>
+
+    <div id="div2"
+         ondrop="dropHandler(event)"
+         ondragover="dragoverHandler(event)">
+    </div>
+
+    <div style="clear: both;"></div>
+
+    <script>
+        function dragstartHandler(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+
+        function dragoverHandler(ev) {
+            ev.preventDefault();
+        }
+
+        function dropHandler(ev) {
+            ev.preventDefault();
+            const data = ev.dataTransfer.getData("text");
+            ev.target.appendChild(document.getElementById(data));
+        }
+    </script>
+
+
+<button popovertarget="tip1">Show Tip</button>
+<button popovertarget="tip1">Hide Tip</button>
+<div id="tip1" popover>
+  My Name is Shree Krishna Shrestha.
+</div>
+
+
+ <div id="result"></div>
+    <div id="check"></div>
+
+    <script>
+        const x = document.getElementById("result")
+        const y = document.getElementById("check")
+
+        localStorage.setItem("name", "Shree Krishna")
+        localStorage.setItem("bgcolor", "yellow")
+        localStorage.setItem("lastname", "Shrestha")
+        localStorage.setItem("color", "red")
+
+        x.innerHTML=localStorage.getItem("name");
+        x.style.backgroundColor =localStorage.getItem("bgcolor");
+
+        y.innerHTML=localStorage.getItem("lastname");
+        y.style.backgroundColor = localStorage.getItem("color");
+
+    </script>
+        
+
+</body>
 </html>
